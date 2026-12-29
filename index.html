@@ -181,6 +181,9 @@
   
 .card-thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: block; background: #071638; }
 
+
+.card-media { width: 100%; height: 155px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: block; border: 1px solid rgba(92,176,255,0.22); }
+
 </style>
 </head>
 <body>
@@ -232,7 +235,7 @@
           </div>
 
           <div class="hero-visual">
-            <img src="images/water.jpg" alt="PrimeFix phone repair bench" onerror="this.src='images/unlock.jpg'" />
+            <img src="images/unlock.jpg" alt="PrimeFix phone repair bench" onerror="this.src='images/unlock.jpg'" />
             </div>
         </div>
 
@@ -257,8 +260,12 @@
 
         <div class="grid-3">
           <article class="card">
-              <img class="card-thumb" src="images/screen.jpg" alt="Screen Replacement" onerror="this.style.display='none'" />
-            <div>
+              <div>
+              <img class="card-media" src="images/battery.jpg" alt="Battery Replacement" loading="lazy" />
+              <img class="card-media" src="images/charging.jpg" alt="Charging Port Repair" loading="lazy" />
+              <img class="card-media" src="images/water.jpg" alt="Water Damage" loading="lazy" />
+              <img class="card-media" src="images/unlock.jpg" alt="Payment Removal" loading="lazy" />
+              <img class="card-media" src="images/screen.jpg" alt="Screen Replacement" loading="lazy" />
               <div class="card-top">
                 <div class="icon-box">📱</div>
                 <h3>Screen Replacement</h3>
