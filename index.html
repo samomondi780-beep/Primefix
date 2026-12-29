@@ -3,378 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PrimeFix | Phone Repair & Unlock Experts</title>
+  <title>PrimeFix — Phone Repair & Software Unlocks | Homa Bay</title>
   <style>
     :root {
-      --bg-dark: #061224;
-      --bg-card: #0e223d;
-      --bg-input: #08182e;
-      --accent: #38bdf8;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #1e3a5f;
-      --success: #22c55e;
+      --bg: #03091a;
+      --bg-2: #071638;
+      --card: rgba(9, 25, 62, 0.86);
+      --border: rgba(56, 152, 255, 0.34);
+      --accent: #1d8cff;
+      --accent-2: #49b6ff;
+      --text: #f4f8ff;
+      --muted: #9eb4d6;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding-bottom: 40px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 75% 16%, rgba(29, 140, 255, 0.32), transparent 42%),
+        radial-gradient(circle at 20% 58%, rgba(16, 86, 214, 0.22), transparent 45%),
+        linear-gradient(180deg, #040d24 0%, #03091a 48%, #020612 100%);
+      line-height: 1.5;
     }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
+    /* Header */
     header {
-      background: linear-gradient(135deg, #091d3a 0%, #050d1a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 18px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(3, 10, 28, 0.86);
+      border-bottom: 1px solid rgba(90, 168, 255, 0.16);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 72px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-title { font-size: 1.2rem; line-height: 1.05; }
+    .brand-sub { font-size: 0.65rem; letter-spacing: 0.12em; color: var(--accent-2); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .phone-link { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.18s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2596ff, #0f67e8);
+      color: #fff; box-shadow: 0 0 24px rgba(37, 150, 255, 0.35);
+    }
+    .btn-ghost {
+      background: rgba(12, 31, 74, 0.72);
+      border-color: rgba(114, 184, 255, 0.35); color: var(--text);
     }
 
-    .nav-container {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Hero */
+    .hero { padding: 56px 0 34px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem;
+      background: rgba(29, 140, 255, 0.14); border: 1px solid rgba(73, 182, 255, 0.35);
+      color: var(--accent-2); margin-bottom: 16px;
     }
-
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: 0.5px;
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 1.04rem; max-width: 540px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .rating-row { display: flex; align-items: center; gap: 12px; font-size: 0.88rem; color: var(--muted); margin-bottom: 24px; }
+    .stars { color: #ffbe3b; letter-spacing: 1px; }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      padding-top: 18px; border-top: 1px solid rgba(114, 184, 255, 0.18);
     }
+    .trust-item strong { display: block; font-size: 0.92rem; }
+    .trust-item span { font-size: 0.78rem; color: var(--muted); }
 
-    .logo span {
-      color: var(--accent);
+    .hero-visual {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(88, 172, 255, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 12, 40, 0.75), 0 0 40px rgba(29, 140, 255, 0.2);
+      background: #071638;
     }
-
-    .nav-btn {
-      background: var(--accent);
-      color: #04101f;
-      padding: 8px 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
+    .hero-visual img { width: 100%; height: 390px; object-fit: cover; object-position: center; display: block; opacity: 0.92; }
+    .float-badge {
+      position: absolute; padding: 10px 13px; border-radius: 12px;
+      background: rgba(5, 19, 52, 0.9); border: 1px solid rgba(92, 176, 255, 0.45);
+      backdrop-filter: blur(8px); font-size: 0.78rem;
     }
+    .float-badge.top { top: 14px; right: 14px; }
+    .float-badge.mid { left: 14px; top: 44%; }
+    .float-badge.bot { right: 14px; bottom: 14px; }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .hero {
+    /* Brands */
+    .brands {
+      margin: 26px 0 12px; padding: 18px 20px; border-radius: 16px;
+      background: rgba(8, 22, 56, 0.72); border: 1px solid rgba(92, 176, 255, 0.2);
       text-align: center;
-      padding: 48px 12px 36px;
+    }
+    .brands-label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .brands-list {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 22px;
+      font-weight: 700; font-size: 0.96rem; color: #dbe9ff;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .eyebrow { font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 6px; }
+    h2 { font-size: clamp(1.6rem, 3.4vw, 2.35rem); letter-spacing: -0.02em; }
+    .sec-sub { color: var(--muted); max-width: 420px; font-size: 0.95rem; }
 
-    .hero h1 {
-      font-size: 2rem;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto 22px;
-      font-size: 0.98rem;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      margin: 32px 0 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
+    /* Services Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: inset 0 1px 0 rgba(160, 214, 255, 0.16), 0 10px 28px rgba(0, 8, 28, 0.45);
+    }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: rgba(29, 140, 255, 0.16); border: 1px solid rgba(92, 176, 255, 0.35);
+      color: var(--accent-2);
+    }
+    .card h3 { font-size: 1.08rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid rgba(114, 184, 255, 0.14); font-size: 0.88rem; }
+    .price { color: var(--accent-2); font-weight: 700; }
+    .link-btn { color: #fff; font-weight: 600; background: none; border: none; cursor: pointer; font-size: 0.88rem; }
+
+    /* Why Us */
+    .why-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; }
+    .why-media { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); }
+    .why-media img { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .exp-tag {
+      position: absolute; left: 16px; bottom: 16px; padding: 10px 14px; border-radius: 12px;
+      background: rgba(5, 18, 48, 0.92); border: 1px solid rgba(92, 176, 255, 0.45); font-size: 0.84rem;
+    }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 22px; }
+    .feat { padding: 14px; border-radius: 14px; background: rgba(9, 25, 62, 0.72); border: 1px solid rgba(92, 176, 255, 0.22); }
+    .feat strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .feat span { color: var(--muted); font-size: 0.84rem; }
+
+    /* Quote Bar */
+    .quote-banner {
+      padding: 28px; border-radius: 20px;
+      background: linear-gradient(120deg, rgba(16, 52, 128, 0.85), rgba(6, 20, 56, 0.95));
+      border: 1px solid rgba(92, 176, 255, 0.45);
+      box-shadow: 0 0 42px rgba(29, 140, 255, 0.22);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .quote-form { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 340px; justify-content: flex-end; }
+    .quote-form input {
+      flex: 1 1 220px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid rgba(132, 196, 255, 0.4); background: rgba(3, 10, 28, 0.85); color: #fff;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 14px;
-    }
-
-    .price {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .card-btn {
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .booking-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-top: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    select, input, textarea {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-
-    .estimate-pill {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 16px;
-      font-size: 0.95rem;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      background: var(--success);
-      color: #052e16;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
+    /* Footer */
     footer {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      margin-top: 40px;
+      border-top: 1px solid rgba(92, 176, 255, 0.18);
+      padding: 24px 0 36px; color: var(--muted); font-size: 0.88rem;
     }
-  
-    .card-img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-    }
+    .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
 
-  
-  .card img, article img { width: 100%; height: auto !important; max-height: none !important; object-fit: contain !important; display: block; }
-</style>
+    @media (max-width: 900px) {
+      .hero-grid, .why-grid, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .trust-strip, .features { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-
   <header>
-    <div class="nav-container">
-      <div class="logo">Prime<span>Fix</span></div>
-      <a href="#book" class="nav-btn">Book Repair</a>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#1368e8"/>
+          <path d="M11 25L24 11M20 11h4v4M12 21l4 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">PrimeFix</div>
+          <div class="brand-sub">Homa Bay · Asego–Videya</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why PrimeFix</a>
+        <a href="#quote">Get Price</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="phone-link" href="tel:+254733640536">+254 733 640 536</a>
+        <a class="btn btn-primary" href="https://wa.me/254733640536?text=Hello%20PrimeFix%2C%20I%20would%20like%20to%20book%20a%20repair." target="_blank" rel="noopener">Book a Repair →</a>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <span class="badge">Fast &amp; Trusted Phone Repairs</span>
-      <h1>Expert Phone Repair &amp; Software Unlocks</h1>
-      <p>Screen replacements, charging ports, water damage recovery, forgotten password removal, and Watu / M-Kopa / Onfone payment removal.</p>
-      <a href="#book" class="nav-btn" style="padding: 12px 24px; font-size: 1rem;">Get Instant Quote</a>
-      <p style="margin-top:16px;font-size:0.88rem;color:#94a3b8;">📍 Homa Bay / Asego – Videya</p>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill">✓ Trusted Phone Repair Experts · Homa Bay</div>
+            <h1>Your Phone Fixed.<br/>Fast. Reliable.</h1>
+            <p>Cracked screen, draining battery, water damage, or Watu / M-Kopa / Onfone device lock support — clean diagnostics and WhatsApp booking in Asego – Videya.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#quote">Get a Free Quote →</a>
+              <a class="btn btn-ghost" href="#services">▶ Our Services</a>
+            </div>
+            <div class="rating-row">
+              <span class="stars">★★★★★</span>
+              <span><strong>4.9/5</strong> from local Homa Bay customers</span>
+            </div>
+            <div class="trust-strip">
+              <div class="trust-item"><strong>Warranty Support</strong><span>On qualifying repairs</span></div>
+              <div class="trust-item"><strong>Same-Day Turnaround</strong><span>Express checks available</span></div>
+              <div class="trust-item"><strong>Quality Parts</strong><span>Tested displays &amp; ports</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="images/water.jpg" alt="PrimeFix phone repair bench" onerror="this.src='images/unlock.jpg'" />
+            <div class="float-badge top">✓ <strong>Screen &amp; Lock Checks</strong><br/>Same-day turnaround</div>
+            <div class="float-badge mid">🔋 <strong>Battery &amp; Power</strong><br/>Diagnostics ready</div>
+            <div class="float-badge bot">🛡️ <strong>PrimeFix Homa Bay</strong><br/>Direct WhatsApp desk</div>
+          </div>
+        </div>
+
+        <div class="brands">
+          <div class="brands-label">We service &amp; support major brands</div>
+          <div class="brands-list">
+            <span>Apple</span><span>Samsung</span><span>Xiaomi</span><span>Tecno</span><span>Infinix</span><span>Huawei</span><span>Motorola</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <h2 class="section-title">Services &amp; Price List</h2>
-    <div class="grid">
-      <div class="card">
-        <div>
-          <img src="images/screen.jpg" alt="Screen Replacement" class="card-img" />
-          <h3>Screen Replacement</h3>
-          <p>Original and high-grade replacement screens fitted cleanly for cracked or blank displays.</p>
+    <section id="services">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">— Our Services</div>
+            <h2>Expert Repairs For Every Issue</h2>
+          </div>
+          <p class="sec-sub">Transparent KSh ranges with instant WhatsApp booking for your exact model.</p>
         </div>
-        <div>
-          <div class="price">KSh 2,500 – 3,000</div>
-          <button class="card-btn" onclick="selectService('Screen Replacement (KSh 2,500 - 3,000)')">Select Service</button>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="icon-box">📱</div>
+                <h3>Screen Replacement</h3>
+              </div>
+              <p style="margin-top:10px;">Original and high-grade replacement screens fitted cleanly for cracked or blank displays.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">KSh 2,500 – 3,000</span>
+              <button class="link-btn" onclick="bookService('Screen Replacement (KSh 2,500 – 3,000)')">Select Service →</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="icon-box">🔓</div>
+                <h3>Payment Removal</h3>
+              </div>
+              <p style="margin-top:10px;">Support for Watu, M-Kopa, and Onfone device locks depending on phone model and eligibility.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">KSh 2,500 – 4,500</span>
+              <button class="link-btn" onclick="bookService('Payment Removal (KSh 2,500 – 4,500)')">Select Service →</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="icon-box">💧</div>
+                <h3>Water Damage</h3>
+              </div>
+              <p style="margin-top:10px;">Liquid damage inspection, ultrasonic/board cleaning, and power-rail recovery.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">Quote on check</span>
+              <button class="link-btn" onclick="bookService('Water Damage Recovery')">Select Service →</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="icon-box">⚡</div>
+                <h3>Charging Port Repair</h3>
+              </div>
+              <p style="margin-top:10px;">Loose, burnt, or slow-charging USB/Type-C ports replaced and tested.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">Quote on check</span>
+              <button class="link-btn" onclick="bookService('Charging Port Replacement')">Select Service →</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="icon-box">🔋</div>
+                <h3>Battery Replacement</h3>
+              </div>
+              <p style="margin-top:10px;">Swollen, fast-draining, or shutdown-prone batteries swapped for fresh cells.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">Quote on check</span>
+              <button class="link-btn" onclick="bookService('Battery Replacement')">Select Service →</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="icon-box">🛠️</div>
+                <h3>Software &amp; Board Fixes</h3>
+              </div>
+              <p style="margin-top:10px;">FRP/bootloop recovery, camera faults, and component-level diagnostics.</p>
+            </div>
+            <div class="card-foot">
+              <span class="price">Quote on check</span>
+              <button class="link-btn" onclick="bookService('Software & Board Diagnostics')">Select Service →</button>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div>
-          <h3>Payment Removal</h3>
-          <p>Reliable removal for Watu, M-Kopa, and Onfone device locks depending on phone model.</p>
+    <section id="why-us">
+      <div class="container why-grid">
+        <div class="why-media">
+          <img src="images/unlock.jpg" alt="PrimeFix technician workbench" onerror="this.src='images/water.jpg'" />
+          <div class="exp-tag"><strong>Homa Bay · Asego–Videya</strong><br/>Walk-ins &amp; WhatsApp bookings</div>
         </div>
         <div>
-          <div class="price">KSh 2,500 – 4,500</div>
-          <button class="card-btn" onclick="selectService('Payment Removal - Watu/M-Kopa/Onfone (KSh 2,500 - 4,500)')">Select Service</button>
+          <div class="eyebrow">— Why Choose PrimeFix</div>
+          <h2>Why Customers Trust PrimeFix</h2>
+          <p class="sec-sub" style="margin-top:8px;">Clear pricing before work starts, careful handling, and direct communication on WhatsApp.</p>
+          <div class="features">
+            <div class="feat"><strong>Direct Technician Chat</strong><span>Confirm parts &amp; timing first</span></div>
+            <div class="feat"><strong>Same-Day Turnaround</strong><span>Most routine fixes done fast</span></div>
+            <div class="feat"><strong>Fair KSh Estimates</strong><span>No surprise add-ons</span></div>
+            <div class="feat"><strong>Local Convenience</strong><span>Easy access near Asego–Videya</span></div>
+          </div>
+          <a class="btn btn-primary" href="https://wa.me/254733640536?text=Hello%20PrimeFix%2C%20I%20need%20help%20with%20my%20phone." target="_blank" rel="noopener">Chat on WhatsApp →</a>
         </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div>
-          <img src="images/charging.jpg" alt="Charging Port Replacement" class="card-img" />
-          <h3>Charging Port Replacement</h3>
-          <p>Fixes loose, slow-charging, or dead USB charging ports quickly while you wait.</p>
-        </div>
-        <div>
-          <div class="price">KSh 150 – 300</div>
-          <button class="card-btn" onclick="selectService('Charging Port Replacement (KSh 150 - 300)')">Select Service</button>
+    <section id="quote">
+      <div class="container">
+        <div class="quote-banner">
+          <div>
+            <h2>Broken Phone? Get It Fixed Today!</h2>
+            <p style="color:var(--muted); font-size:0.94rem;">Enter your device model and issue to send an instant WhatsApp quote request.</p>
+          </div>
+          <form class="quote-form" onsubmit="sendQuote(event)">
+            <input id="modelInput" type="text" required placeholder="e.g. Samsung A15 cracked screen" />
+            <button class="btn btn-primary" type="submit">Get Price →</button>
+          </form>
         </div>
       </div>
-
-      <div class="card">
-        <div>
-          <img src="images/water.jpg" alt="Water Damage Service" class="card-img" />
-          <h3>Water Damage Service</h3>
-          <p>Deep board cleaning, drying, and corrosion removal to save liquid-damaged phones.</p>
-        </div>
-        <div>
-          <div class="price">KSh 500 – 1,000</div>
-          <button class="card-btn" onclick="selectService('Water Damage Service (KSh 500 - 1,000)')">Select Service</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <img src="images/unlock.jpg" alt="Forgotten Password Removal" class="card-img" />
-          <h3>Forgotten Password Removal</h3>
-          <p>Safe unlocking for PIN, pattern, password, and FRP/Google account locks across models.</p>
-        </div>
-        <div>
-          <div class="price">KSh 500 – 4,500</div>
-          <button class="card-btn" onclick="selectService('Forgotten Password Removal (KSh 500 - 4,500)')">Select Service</button>
-        </div>
-      </div>
-      <div class="card">
-        <div>
-          <img src="images/battery.jpg" alt="Battery Replacement" class="card-img" />
-          <h3>Battery Replacement</h3>
-          <p>Fast, high-capacity battery swaps for weak, draining, or swollen batteries.</p>
-        </div>
-        <div>
-          <div class="price">KSh 1,500 &ndash; 2,500</div>
-          <button class="card-btn" onclick="selectService('Battery Replacement (KSh 1,500 - 2,500)')">Select Service</button>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:32px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
-  <a href="https://wa.me/254733640536?text=Hello%20PrimeFix%20(Homa%20Bay%20/%20Asego%20-%20Videya),%20I%20want%20to%20chat%20before%20booking%20a%20repair." target="_blank" style="display:inline-block;background:#22c55e;color:#052e16;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;font-size:0.95rem;">WhatsApp Direct Chat</a>
-  <span style="color:#94a3b8;font-size:0.88rem;">Prefer a quick question first?</span>
-</div>
-<h2 class="section-title" id="book">Book a Repair via WhatsApp</h2>
-    <div class="booking-box">
-      <form id="repairForm">
-        <div class="form-group">
-          <label for="service">Select Service</label>
-          <select id="service" required onchange="updateEstimate()">
-            <option value="Screen Replacement (KSh 2,500 - 3,000)">Screen Replacement (KSh 2,500 – 3,000)</option>
-            <option value="Payment Removal - Watu/M-Kopa/Onfone (KSh 2,500 - 4,500)">Payment Removal: Watu / M-Kopa / Onfone (KSh 2,500 – 4,500)</option>
-            <option value="Charging Port Replacement (KSh 150 - 300)">Charging Port Replacement (KSh 150 – 300)</option>
-            <option value="Water Damage Service (KSh 500 - 1,000)">Water Damage Service (KSh 500 – 1,000)</option>
-            <option value="Forgotten Password Removal (KSh 500 - 4,500)">Forgotten Password Removal (KSh 500 – 4,500)</option>
-            <option value="Battery Replacement (KSh 1,500 - 2,500)">Battery Replacement (KSh 1,500 &ndash; 2,500)</option>
-          </select>
-        </div>
-
-        <div class="estimate-pill" id="estimateText">
-          Estimated Cost: <strong>KSh 2,500 – 3,000</strong> (final price depends on exact phone model)
-        </div>
-
-        <div class="form-group">
-          <label for="model">Phone Brand &amp; Model</label>
-          <input type="text" id="model" placeholder="e.g., Samsung A14, Tecno Spark 10" required />
-        </div>
-
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" placeholder="Enter your name" required />
-        </div>
-
-        <div class="form-group">
-          <label for="notes">Extra Details (Optional)</label>
-          <textarea id="notes" rows="3" placeholder="Describe the issue or drop-off time..."></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn">Send Booking via WhatsApp</button>
-      </form>
-    </div>
+    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 PrimeFix. All Rights Reserved.</p>
+    <div class="container foot-row">
+      <div><strong>PrimeFix</strong> · Homa Bay / Asego – Videya · <a href="tel:+254733640536">+254 733 640 536</a></div>
+      <div>© 2026 PrimeFix. All rights reserved.</div>
+    </div>
   </footer>
 
   <script>
-    const WHATSAPP_NUMBER = "254733640536";
-
-    function selectService(serviceName) {
-      document.getElementById("service").value = serviceName;
-      updateEstimate();
-      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    const WA_PHONE = "254733640536";
+    function bookService(serviceName) {
+      const msg = encodeURIComponent(`Hello PrimeFix, I want to book: ${serviceName}.`);
+      window.open(`https://wa.me/${WA_PHONE}?text=${msg}`, "_blank", "noopener");
     }
-
-    function updateEstimate() {
-      const value = document.getElementById("service").value;
-      const match = value.match(/\(([^)]+)\)/);
-      const price = match ?
-
+    function sendQuote(e) {
+      e.preventDefault();
+      const val = document.getElementById("modelInput").value.trim();
+      if (!val) return;
+      bookService(`Quote for ${val}`);
+    }
+  </script>
+</body>
+</html>
