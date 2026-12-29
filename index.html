@@ -178,7 +178,10 @@
       .nav-links { display: none; }
       .trust-strip, .features { grid-template-columns: 1fr; }
     }
-  </style>
+  
+.card-thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; display: block; background: #071638; }
+
+</style>
 </head>
 <body>
   <header>
@@ -230,10 +233,7 @@
 
           <div class="hero-visual">
             <img src="images/water.jpg" alt="PrimeFix phone repair bench" onerror="this.src='images/unlock.jpg'" />
-            <div class="float-badge top">✓ <strong>Screen &amp; Lock Checks</strong><br/>Same-day turnaround</div>
-            <div class="float-badge mid">🔋 <strong>Battery &amp; Power</strong><br/>Diagnostics ready</div>
-            <div class="float-badge bot">🛡️ <strong>PrimeFix Homa Bay</strong><br/>Direct WhatsApp desk</div>
-          </div>
+            </div>
         </div>
 
         <div class="brands">
@@ -257,6 +257,7 @@
 
         <div class="grid-3">
           <article class="card">
+              <img class="card-thumb" src="images/screen.jpg" alt="Screen Replacement" onerror="this.style.display='none'" />
             <div>
               <div class="card-top">
                 <div class="icon-box">📱</div>
