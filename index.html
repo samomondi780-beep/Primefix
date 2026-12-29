@@ -196,6 +196,42 @@
   background: #071638;
 }
 
+
+.social-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.social-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 12px; border-radius: 9px; font-size: 0.84rem; font-weight: 600;
+  background: rgba(12, 31, 74, 0.78); border: 1px solid rgba(92, 176, 255, 0.3);
+  color: #eaf3ff; transition: 0.16s ease;
+}
+.social-btn:hover { border-color: var(--accent-2); background: rgba(29, 140, 255, 0.22); }
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; display: none;
+  align-items: center; justify-content: center; padding: 16px;
+  background: rgba(2, 6, 18, 0.82); backdrop-filter: blur(6px);
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 440px; border-radius: 18px; padding: 22px;
+  background: #071638; border: 1px solid rgba(88, 172, 255, 0.45);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.65); color: #f4f8ff;
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.modal-close { background: none; border: none; color: #9eb4d6; font-size: 1.4rem; cursor: pointer; }
+.mpesa-box {
+  padding: 12px; border-radius: 12px; margin-bottom: 14px;
+  background: rgba(22, 163, 74, 0.14); border: 1px solid rgba(74, 222, 128, 0.38);
+  font-size: 0.88rem;
+}
+.mpesa-box strong { color: #86efac; }
+.modal-form { display: grid; gap: 10px; }
+.modal-form input, .modal-form textarea {
+  width: 100%; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid rgba(132, 196, 255, 0.35); background: rgba(3, 10, 28, 0.9); color: #fff;
+  font-family: inherit; font-size: 0.92rem;
+}
+.modal-msg { font-size: 0.86rem; margin-top: 8px; color: #86efac; display: none; }
+
 </style>
 </head>
 <body>
@@ -217,8 +253,7 @@
         <a href="#quote">Get Price</a>
       </nav>
       <div class="nav-cta">
-        <a class="phone-link" href="tel:+254733640536">+254 733 640 536</a>
-        <a class="btn btn-primary" href="https://wa.me/254733640536?text=Hello%20PrimeFix%2C%20I%20would%20like%20to%20book%20a%20repair." target="_blank" rel="noopener">Book a Repair →</a>
+        <a class="btn btn-primary" href="#book" onclick="openBookingModal('General Repair'); return false;">Book a Repair →</a>
       </div>
     </div>
   </header>
@@ -381,7 +416,7 @@
             <div class="feat"><strong>Fair KSh Estimates</strong><span>No surprise add-ons</span></div>
             <div class="feat"><strong>Local Convenience</strong><span>Easy access near Asego–Videya</span></div>
           </div>
-          <a class="btn btn-primary" href="https://wa.me/254733640536?text=Hello%20PrimeFix%2C%20I%20need%20help%20with%20my%20phone." target="_blank" rel="noopener">Chat on WhatsApp →</a>
+          <a class="btn btn-primary" href="#book" onclick="openBookingModal('Technician Inquiry'); return false;">Book & Deposit Now →</a>
         </div>
       </div>
     </section>
@@ -391,7 +426,7 @@
         <div class="quote-banner">
           <div>
             <h2>Broken Phone? Get It Fixed Today!</h2>
-            <p style="color:var(--muted); font-size:0.94rem;">Enter your device model and issue to send an instant WhatsApp quote request.</p>
+            <p style="color:var(--muted); font-size:0.94rem;">Enter your device model and issue to book a repair and pay your deposit via M-Pesa.</p>
           </div>
           <form class="quote-form" onsubmit="sendQuote(event)">
             <input id="modelInput" type="text" required placeholder="e.g. Samsung A15 cracked screen" />
@@ -404,23 +439,93 @@
 
   <footer>
     <div class="container foot-row">
-      <div><strong>PrimeFix</strong> · Homa Bay / Asego – Videya · <a href="tel:+254733640536">+254 733 640 536</a></div>
+      <div><strong>PrimeFix</strong> · Homa Bay / Asego – Videya</div>
+      <div class="social-links">
+        <a class="social-btn" href="https://www.facebook.com/search/top?q=nethunter" target="_blank" rel="noopener" aria-label="Facebook nethunter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+          nethunter
+        </a>
+        <a class="social-btn" href="https://www.tiktok.com/@nethunter_254" target="_blank" rel="noopener" aria-label="TikTok nethunter_254">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          nethunter_254
+        </a>
+        <a class="social-btn" href="https://www.instagram.com/nethunter_254" target="_blank" rel="noopener" aria-label="Instagram nethunter_254">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E4405F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E4405F" stroke="none"/></svg>
+          nethunter_254
+        </a>
+        <a class="social-btn" href="https://discord.com/users/nethunter" target="_blank" rel="noopener" aria-label="Discord nethunter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#5865F2"><path d="M20.32 4.37a19.79 19.79 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.67 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.11 13.11 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.23 1.99a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
+          nethunter
+        </a>
+      </div>
       <div>© 2026 PrimeFix. All rights reserved.</div>
     </div>
   </footer>
 
+  
+  <div id="bookingModal" class="modal-backdrop" onclick="if(event.target===this) closeBookingModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Book Repair &amp; Pay Deposit</h3>
+        <button class="modal-close" type="button" onclick="closeBookingModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="mpesa-box">
+        <div><strong>M-Pesa Deposit:</strong> Send Money to <strong>0724744210</strong></div>
+        <div>Account Name: <strong>Mary Odira</strong></div>
+        <div style="font-size:0.78rem;color:#c7ebd3;margin-top:4px;">Enter your M-Pesa transaction code below after sending.</div>
+      </div>
+      <form class="modal-form" onsubmit="submitBooking(event)">
+        <input id="bkService" type="text" readonly />
+        <input id="bkName" type="text" required placeholder="Your full name" />
+        <input id="bkPhone" type="tel" required placeholder="Your phone number (e.g. 07...)" />
+        <input id="bkDevice" type="text" required placeholder="Device model &amp; issue" />
+        <input id="bkMpesa" type="text" placeholder="M-Pesa code (optional if paying later)" />
+        <button class="btn btn-primary" type="submit">Submit Booking →</button>
+      </form>
+      <div id="bkMsg" class="modal-msg"></div>
+    </div>
+  </div>
+
   <script>
-    const WA_PHONE = "254733640536";
+    function openBookingModal(serviceName) {
+      document.getElementById("bkService").value = serviceName || "Phone Repair";
+      document.getElementById("bkMsg").style.display = "none";
+      document.getElementById("bookingModal").classList.add("open");
+    }
+    function closeBookingModal() {
+      document.getElementById("bookingModal").classList.remove("open");
+    }
     function bookService(serviceName) {
-      const msg = encodeURIComponent(`Hello PrimeFix, I want to book: ${serviceName}.`);
-      window.open(`https://wa.me/${WA_PHONE}?text=${msg}`, "_blank", "noopener");
+      openBookingModal(serviceName);
     }
     function sendQuote(e) {
       e.preventDefault();
       const val = document.getElementById("modelInput").value.trim();
       if (!val) return;
-      bookService(`Quote for ${val}`);
+      document.getElementById("bkDevice").value = val;
+      openBookingModal("Quote Request");
+    }
+    function submitBooking(e) {
+      e.preventDefault();
+      const booking = {
+        id: Date.now(),
+        service: document.getElementById("bkService").value.trim(),
+        name: document.getElementById("bkName").value.trim(),
+        phone: document.getElementById("bkPhone").value.trim(),
+        device: document.getElementById("bkDevice").value.trim(),
+        mpesaCode: document.getElementById("bkMpesa").value.trim() || "PENDING",
+        status: "Pending Verification",
+        createdAt: new Date().toISOString()
+      };
+      const existing = JSON.parse(localStorage.getItem("primefix_bookings") || "[]");
+      existing.unshift(booking);
+      localStorage.setItem("primefix_bookings", JSON.stringify(existing));
+      const msg = document.getElementById("bkMsg");
+      msg.textContent = "Booking saved! Your request has been queued for admin confirmation.";
+      msg.style.display = "block";
+      e.target.reset();
     }
   </script>
+
 </body>
 </html>
